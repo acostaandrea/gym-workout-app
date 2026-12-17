@@ -1,123 +1,157 @@
-import { useState } from 'react';
+import { useMemo } from 'react';
 import workoutData from './data/workout_routine.json';
-import type { WorkoutRoutine, Exercise, WeekData } from './types/workout';
+import type { Exercise, WorkoutRoutine } from './types/workout';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import { loadLabel, seriesLabel, type OneRepMaxes } from './lib/load';
+import OneRepMaxPanel from './components/OneRepMaxPanel';
+import RestTimer from './components/RestTimer';
 import './App.css';
 
-const typedWorkoutData = workoutData as WorkoutRoutine;
+const routine = workoutData as WorkoutRoutine;
+type DayKey = keyof WorkoutRoutine['rutina_ejercicios'];
+type Week = 1 | 2 | 3 | 4;
 
-function App() {
-  const [selectedDay, setSelectedDay] = useState<'dia_1' | 'dia_2'>('dia_1');
-  const [selectedWeek, setSelectedWeek] = useState<1 | 2 | 3 | 4>(1);
-  const [completedExercises, setCompletedExercises] = useState<Set<string>>(new Set());
+const DAYS: { key: DayKey; label: string }[] = [
+  { key: 'dia_1', label: 'Día 1' },
+  { key: 'dia_2', label: 'Día 2' },
+];
+const WEEKS: Week[] = [1, 2, 3, 4];
 
-  const currentRoutine = typedWorkoutData.rutina_ejercicios[selectedDay];
+export default function App() {
+  const [day, setDay] = useLocalStorage<DayKey>('gym.day.v1', 'dia_1');
+  const [week, setWeek] = useLocalStorage<Week>('gym.week.v1', 1);
+  const [done, setDone] = useLocalStorage<string[]>('gym.done.v1', []);
+  const [rms, setRms] = useLocalStorage<OneRepMaxes>('gym.rm.v1', {});
 
-  const getWeekData = (exercise: Exercise, week: number) => {
-    const weekKey = `semana_${week}` as keyof Exercise;
-    const weekData = exercise[weekKey];
-    return weekData as WeekData;
-  };
+  const current = routine.rutina_ejercicios[day] ?? routine.rutina_ejercicios.dia_1;
+  const doneSet = useMemo(() => new Set(done), [done]);
+  const keyOf = (e: Exercise) => `${day}|${week}|${e.nombre}`;
 
-  const toggleExerciseCompletion = (exerciseName: string) => {
-    setCompletedExercises(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(exerciseName)) {
-        newSet.delete(exerciseName);
-      } else {
-        newSet.add(exerciseName);
-      }
-      return newSet;
+  const principales = current.ejercicios.filter(e => e.tipo === 'principal');
+  const accesorios = current.ejercicios.filter(e => e.tipo !== 'principal');
+  const all = [...current.ejercicios, ...current.finalizador];
+  const completed = all.filter(e => doneSet.has(keyOf(e))).length;
+  const pct = all.length ? Math.round((completed / all.length) * 100) : 0;
+
+  const toggle = (e: Exercise) =>
+    setDone(prev => {
+      const k = keyOf(e);
+      return prev.includes(k) ? prev.filter(x => x !== k) : [...prev, k];
     });
+
+  const resetSession = () => {
+    const keys = new Set(all.map(keyOf));
+    setDone(prev => prev.filter(k => !keys.has(k)));
   };
 
-  const isExerciseCompleted = (exerciseName: string) => {
-    return completedExercises.has(exerciseName);
-  };
-
-  const renderExerciseCard = (exercise: Exercise, index: number, isFinisher = false) => {
-    const weekData = getWeekData(exercise, selectedWeek);
-    const completed = isExerciseCompleted(exercise.nombre);
-    
+  const card = (e: Exercise) => {
+    const w = e[`semana_${week}`];
+    const load = loadLabel(e, w, rms);
+    const isDone = doneSet.has(keyOf(e));
+    const type = e.tipo ?? 'accesorio';
     return (
-      <div key={index} className={`exercise-card ${isFinisher ? 'finisher' : ''} ${completed ? 'completed' : ''}`}>
-        <div className="exercise-header">
-          <h3 className="exercise-name">{exercise.nombre}</h3>
+      <li key={e.nombre} className={`card ${type} ${isDone ? 'done' : ''}`}>
+        <div className="card-top">
+          <div className="card-title">
+            <h3>{e.nombre}</h3>
+            {e.grupo && <span className="tag">{e.grupo}</span>}
+          </div>
           <button
-            className={`completion-btn ${completed ? 'completed' : ''}`}
-            onClick={() => toggleExerciseCompletion(exercise.nombre)}
-            aria-label={completed ? 'Marcar como no completado' : 'Marcar como completado'}
+            className="check"
+            onClick={() => toggle(e)}
+            aria-pressed={isDone}
+            aria-label={`${isDone ? 'Desmarcar' : 'Marcar'} ${e.nombre}`}
           >
-            {completed ? '✓' : '○'}
+            {isDone ? '✓' : ''}
           </button>
         </div>
-        <div className="exercise-details">
-          <div className="detail-item">
-            <span className="label">Series:</span>
-            <span className="value">{weekData.series}</span>
+        <div className="stats">
+          <div className="stat">
+            <span className="stat-label">Series × reps</span>
+            <span className="stat-value">{seriesLabel(w.series)}</span>
           </div>
-          <div className="detail-item">
-            <span className="label">Carga:</span>
-            <span className="value">
-              {weekData.carga ? `${weekData.carga} kg` : 'Sin peso'}
-            </span>
+          <div className="stat">
+            <span className="stat-label">Carga</span>
+            <span className="stat-value">{load.main}</span>
+            {load.sub && <span className="stat-sub">{load.sub}</span>}
           </div>
+          {e.descanso && (
+            <div className="stat">
+              <span className="stat-label">Descanso</span>
+              <span className="stat-value">{e.descanso}</span>
+            </div>
+          )}
         </div>
-      </div>
+        {e.nota && <p className="note">{e.nota}</p>}
+      </li>
     );
   };
 
   return (
     <div className="app">
       <header className="header">
-        <h1>🏋️ Gym Routine</h1>
-        <div className="day-selector">
-          <button 
-            className={`day-btn ${selectedDay === 'dia_1' ? 'active' : ''}`}
-            onClick={() => setSelectedDay('dia_1')}
-          >
-            Día 1
-          </button>
-          <button 
-            className={`day-btn ${selectedDay === 'dia_2' ? 'active' : ''}`}
-            onClick={() => setSelectedDay('dia_2')}
-          >
-            Día 2
-          </button>
-        </div>
-        <div className="week-selector">
-          {[1, 2, 3, 4].map((week) => (
+        <h1>Gym Routine</h1>
+        <div className="seg" role="tablist" aria-label="Día">
+          {DAYS.map(d => (
             <button
-              key={week}
-              className={`week-btn ${selectedWeek === week ? 'active' : ''}`}
-              onClick={() => setSelectedWeek(week as 1 | 2 | 3 | 4)}
+              key={d.key}
+              role="tab"
+              aria-selected={day === d.key}
+              className={day === d.key ? 'active' : ''}
+              onClick={() => setDay(d.key)}
             >
-              Semana {week}
+              {d.label}
             </button>
           ))}
         </div>
+        <div className="seg small" role="tablist" aria-label="Semana">
+          {WEEKS.map(w => (
+            <button
+              key={w}
+              role="tab"
+              aria-selected={week === w}
+              className={week === w ? 'active alt' : ''}
+              onClick={() => setWeek(w)}
+            >
+              Semana {w}
+              {w === 4 && <em>descarga</em>}
+            </button>
+          ))}
+        </div>
+        <div className="progress" aria-label={`${completed} de ${all.length} ejercicios completados`}>
+          <div className="progress-bar" style={{ width: `${pct}%` }} />
+        </div>
       </header>
 
-      <main className="main-content">
-        <section className="exercises-section">
-          <h2>Ejercicios Principales</h2>
-          <div className="exercises-grid">
-            {currentRoutine.ejercicios.map((exercise, index) => 
-              renderExerciseCard(exercise, index)
-            )}
-          </div>
+      <main className="main">
+        {current.titulo && <p className="day-title">{current.titulo}</p>}
+        <OneRepMaxPanel rms={rms} onChange={setRms} />
+
+        <section>
+          <h2>Principales</h2>
+          <ul className="grid">{principales.map(card)}</ul>
+        </section>
+        <section>
+          <h2>Accesorios</h2>
+          <ul className="grid">{accesorios.map(card)}</ul>
+        </section>
+        <section>
+          <h2>Finalizador</h2>
+          <ul className="grid">{current.finalizador.map(card)}</ul>
         </section>
 
-        <section className="finisher-section">
-          <h2>Finalizador</h2>
-          <div className="exercises-grid">
-            {currentRoutine.finalizador.map((exercise, index) => 
-              renderExerciseCard(exercise, index, true)
-            )}
-          </div>
-        </section>
+        <footer className="footer">
+          <span>
+            {completed}/{all.length} completados
+          </span>
+          {completed > 0 && (
+            <button className="link-btn" onClick={resetSession}>
+              Reiniciar esta sesión
+            </button>
+          )}
+        </footer>
       </main>
+      <RestTimer />
     </div>
   );
 }
-
-export default App; 
