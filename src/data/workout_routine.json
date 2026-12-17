@@ -4,12 +4,12 @@
       "titulo": "Empuje, tirón vertical y cuádriceps",
       "ejercicios": [
         {
-          "nombre": "Press de Banco c/ barra",
+          "nombre": "Press de pecho en máquina",
           "lift": "press_banco",
           "tipo": "principal",
           "descanso": "2-3 min",
           "grupo": "Pecho",
-          "nota": "Barra hasta el pecho y extensión completa",
+          "nota": "Rango completo: bajá hasta sentir estiramiento en el pecho y extendé sin bloquear los codos. Usá siempre la misma máquina para comparar cargas",
           "semana_1": {
             "series": "3x6",
             "carga": null,

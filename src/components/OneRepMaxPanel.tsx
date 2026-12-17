@@ -3,7 +3,7 @@ import type { LiftKey } from '../types/workout';
 import { epley, fmt, type OneRepMaxes } from '../lib/load';
 
 const LIFTS: { key: LiftKey; label: string }[] = [
-  { key: 'press_banco', label: 'Press de banco' },
+  { key: 'press_banco', label: 'Press de pecho (máquina)' },
   { key: 'sentadilla', label: 'Sentadilla' },
   { key: 'peso_muerto', label: 'Peso muerto' },
   { key: 'hip_thrust', label: 'Hip thrust' },
