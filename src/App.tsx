@@ -5,6 +5,7 @@ import { useLocalStorage } from './hooks/useLocalStorage';
 import { loadLabel, seriesLabel, type OneRepMaxes } from './lib/load';
 import OneRepMaxPanel from './components/OneRepMaxPanel';
 import RestTimer from './components/RestTimer';
+import ExerciseMedia from './components/ExerciseMedia';
 import './App.css';
 
 const routine = workoutData as WorkoutRoutine;
@@ -83,6 +84,7 @@ export default function App() {
           )}
         </div>
         {e.nota && <p className="note">{e.nota}</p>}
+        {e.imagen && <ExerciseMedia name={e.nombre} folder={e.imagen} approx={e.imagen_aprox} />}
       </li>
     );
   };
@@ -144,6 +146,7 @@ export default function App() {
           <span>
             {completed}/{all.length} completados
           </span>
+          <span className="credit">Imágenes: free-exercise-db (dominio público)</span>
           {completed > 0 && (
             <button className="link-btn" onClick={resetSession}>
               Reiniciar esta sesión

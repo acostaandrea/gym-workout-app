@@ -459,3 +459,77 @@
     transition: none !important;
   }
 }
+
+/* ---------- Imágenes de ejercicios ---------- */
+.media {
+  margin-top: 0.25rem;
+}
+
+.media-box {
+  margin-top: 0.25rem;
+}
+
+.media-frames {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 3 / 2;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+}
+
+.media-frames img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.media-frames .frame-b {
+  animation: swap 2.4s ease-in-out infinite;
+}
+
+@keyframes swap {
+  0%,
+  35% {
+    opacity: 0;
+  }
+  50%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.media-box figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.credit {
+  font-size: 0.7rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-frames {
+    aspect-ratio: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    max-width: none;
+  }
+  .media-frames img {
+    position: static;
+    aspect-ratio: 3 / 2;
+  }
+  .media-frames .frame-b {
+    animation: none;
+  }
+}
