@@ -16,6 +16,10 @@ export interface Exercise {
   nota?: string;
   /** Ejercicio al que se le calcula la carga a partir del 1RM. */
   lift?: LiftKey;
+  /** Carpeta en public/exercises/ con las imágenes 0.jpg (inicio) y 1.jpg (final). */
+  imagen?: string;
+  /** true si la imagen es de una variante parecida y no del ejercicio exacto. */
+  imagen_aprox?: boolean;
   semana_1: WeekData;
   semana_2: WeekData;
   semana_3: WeekData;

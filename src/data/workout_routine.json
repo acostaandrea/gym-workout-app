@@ -29,7 +29,8 @@
             "series": "2x6",
             "carga": null,
             "pct": 70
-          }
+          },
+          "imagen": "Leverage_Chest_Press"
         },
         {
           "nombre": "Prensa de piernas 45°",
@@ -39,7 +40,7 @@
           "nota": "Profundidad completa sin despegar la cadera. Cargá lo que deje ~2 repeticiones en reserva",
           "semana_1": {
             "series": "3x8",
-            "carga": "a definir"
+            "carga": 60
           },
           "semana_2": {
             "series": "3x8",
@@ -52,7 +53,8 @@
           "semana_4": {
             "series": "2x10",
             "carga": "a definir"
-          }
+          },
+          "imagen": "Leg_Press"
         },
         {
           "nombre": "Jalón al pecho",
@@ -62,7 +64,7 @@
           "nota": "Rango completo: brazos extendidos arriba, barra al pecho. Cargá lo que deje ~2 repeticiones en reserva",
           "semana_1": {
             "series": "3x8",
-            "carga": "a definir"
+            "carga": 25
           },
           "semana_2": {
             "series": "3x8",
@@ -75,7 +77,8 @@
           "semana_4": {
             "series": "2x10",
             "carga": "a definir"
-          }
+          },
+          "imagen": "Wide-Grip_Lat_Pulldown"
         },
         {
           "nombre": "Remo unil. c/ manc. (serrucho)",
@@ -98,7 +101,8 @@
           "semana_4": {
             "series": "3x12 c/l",
             "carga": 8
-          }
+          },
+          "imagen": "One-Arm_Dumbbell_Row"
         },
         {
           "nombre": "Press de hombros c/ manc.",
@@ -108,7 +112,7 @@
           "nota": "Sentado con respaldo. Cargá lo que deje ~2 repeticiones en reserva",
           "semana_1": {
             "series": "3x8",
-            "carga": "a definir"
+            "carga": "5 kg c/l"
           },
           "semana_2": {
             "series": "3x8",
@@ -121,7 +125,8 @@
           "semana_4": {
             "series": "2x10",
             "carga": "a definir"
-          }
+          },
+          "imagen": "Dumbbell_Shoulder_Press"
         },
         {
           "nombre": "Camilla de isquios",
@@ -130,7 +135,7 @@
           "grupo": "Isquios",
           "semana_1": {
             "series": "3x12",
-            "carga": 15
+            "carga": 35
           },
           "semana_2": {
             "series": "3x10",
@@ -143,7 +148,8 @@
           "semana_4": {
             "series": "3x12",
             "carga": 40
-          }
+          },
+          "imagen": "Lying_Leg_Curls"
         },
         {
           "nombre": "Vuelo lateral c/ manc.",
@@ -165,7 +171,8 @@
           "semana_4": {
             "series": "3x10",
             "carga": 6
-          }
+          },
+          "imagen": "Side_Lateral_Raise"
         },
         {
           "nombre": "Triceps c/ soga en polea alta",
@@ -187,7 +194,8 @@
           "semana_4": {
             "series": "3x12",
             "carga": 15
-          }
+          },
+          "imagen": "Triceps_Pushdown_-_Rope_Attachment"
         },
         {
           "nombre": "Patada de glúteo en máquina",
@@ -209,7 +217,9 @@
           "semana_4": {
             "series": "3x15 c/l",
             "carga": 15
-          }
+          },
+          "imagen": "Glute_Kickback",
+          "imagen_aprox": true
         },
         {
           "nombre": "Abducción en máquina",
@@ -231,7 +241,8 @@
           "semana_4": {
             "series": "3x15",
             "carga": 40
-          }
+          },
+          "imagen": "Thigh_Abductor"
         },
         {
           "nombre": "Gemelos en sillon o plataforma",
@@ -253,7 +264,8 @@
           "semana_4": {
             "series": "3x20",
             "carga": 40
-          }
+          },
+          "imagen": "Seated_Calf_Raise"
         }
       ],
       "finalizador": [
@@ -277,7 +289,9 @@
           "semana_4": {
             "series": "3x15\"",
             "carga": null
-          }
+          },
+          "imagen": "Chair_Squat",
+          "imagen_aprox": true
         },
         {
           "nombre": "V-ups alternado",
@@ -299,7 +313,8 @@
           "semana_4": {
             "series": "3x20",
             "carga": null
-          }
+          },
+          "imagen": "Jackknife_Sit-Up"
         },
         {
           "nombre": "Twist c/ disco",
@@ -321,7 +336,8 @@
           "semana_4": {
             "series": "3x20",
             "carga": null
-          }
+          },
+          "imagen": "Russian_Twist"
         }
       ]
     },
@@ -354,7 +370,8 @@
             "series": "2x6",
             "carga": null,
             "pct": 70
-          }
+          },
+          "imagen": "Barbell_Full_Squat"
         },
         {
           "nombre": "Peso muerto c/ manc.",
@@ -382,7 +399,8 @@
             "series": "2x6",
             "carga": null,
             "pct": 70
-          }
+          },
+          "imagen": "Stiff-Legged_Dumbbell_Deadlift"
         },
         {
           "nombre": "Hip Thrust",
@@ -410,7 +428,8 @@
             "series": "2x6",
             "carga": null,
             "pct": 70
-          }
+          },
+          "imagen": "Barbell_Hip_Thrust"
         },
         {
           "nombre": "Remo en maq. Toma abierta",
@@ -433,7 +452,9 @@
           "semana_4": {
             "series": "3x12",
             "carga": 20
-          }
+          },
+          "imagen": "Leverage_High_Row",
+          "imagen_aprox": true
         },
         {
           "nombre": "Mariposa",
@@ -455,7 +476,8 @@
           "semana_4": {
             "series": "3x12",
             "carga": 20
-          }
+          },
+          "imagen": "Butterfly"
         },
         {
           "nombre": "Posteriores en mariposa o c/ manc.",
@@ -477,7 +499,8 @@
           "semana_4": {
             "series": "3x12",
             "carga": 20
-          }
+          },
+          "imagen": "Reverse_Machine_Flyes"
         },
         {
           "nombre": "Triceps tras nuca c/ manc.",
@@ -499,7 +522,8 @@
           "semana_4": {
             "series": "3x12",
             "carga": 20
-          }
+          },
+          "imagen": "Standing_Dumbbell_Triceps_Extension"
         },
         {
           "nombre": "Biceps alternado c/ manc",
@@ -521,7 +545,8 @@
           "semana_4": {
             "series": "3x12",
             "carga": 5
-          }
+          },
+          "imagen": "Dumbbell_Alternate_Bicep_Curl"
         },
         {
           "nombre": "Aductores en maq.",
@@ -543,7 +568,8 @@
           "semana_4": {
             "series": "3x12",
             "carga": 40
-          }
+          },
+          "imagen": "Thigh_Adductor"
         }
       ],
       "finalizador": [
@@ -567,7 +593,8 @@
           "semana_4": {
             "series": "3x30\"",
             "carga": null
-          }
+          },
+          "imagen": "Plank"
         },
         {
           "nombre": "Escaladores",
@@ -589,7 +616,8 @@
           "semana_4": {
             "series": "3x30",
             "carga": null
-          }
+          },
+          "imagen": "Mountain_Climbers"
         },
         {
           "nombre": "Salto al cajón/soga",
@@ -611,7 +639,8 @@
           "semana_4": {
             "series": "3x8/100",
             "carga": null
-          }
+          },
+          "imagen": "Front_Box_Jump"
         }
       ]
     }
