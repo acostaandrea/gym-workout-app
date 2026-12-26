@@ -8,6 +8,11 @@ export interface WeekData {
   pct?: number;
 }
 
+export interface Variant {
+  nombre: string;
+  anim: string;
+}
+
 export interface Exercise {
   nombre: string;
   tipo?: ExerciseType;
@@ -16,10 +21,12 @@ export interface Exercise {
   nota?: string;
   /** Ejercicio al que se le calcula la carga a partir del 1RM. */
   lift?: LiftKey;
-  /** Carpeta en public/exercises/ con las imágenes 0.jpg (inicio) y 1.jpg (final). */
-  imagen?: string;
-  /** true si la imagen es de una variante parecida y no del ejercicio exacto. */
-  imagen_aprox?: boolean;
+  /** Id de la animación 3D en public/data3d/clips. */
+  anim?: string;
+  /** true si la animación es de un ejercicio parecido y no del exacto. */
+  anim_aprox?: boolean;
+  /** Alternativas por si el equipo está ocupado. */
+  variantes?: Variant[];
   semana_1: WeekData;
   semana_2: WeekData;
   semana_3: WeekData;
