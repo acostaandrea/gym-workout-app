@@ -266,6 +266,29 @@
             "carga": 40
           },
           "imagen": "Seated_Calf_Raise"
+        },
+        {
+          "nombre": "Saltos verticales",
+          "tipo": "accesorio",
+          "descanso": "60-90 s",
+          "grupo": "Potencia",
+          "nota": "Hacelos al principio, después de entrar en calor. Caé suave, con las rodillas alineadas con los pies",
+          "semana_1": {
+            "series": "3x5",
+            "carga": null
+          },
+          "semana_2": {
+            "series": "3x6",
+            "carga": null
+          },
+          "semana_3": {
+            "series": "3x6",
+            "carga": null
+          },
+          "semana_4": {
+            "series": "2x5",
+            "carga": null
+          }
         }
       ],
       "finalizador": [
@@ -338,6 +361,29 @@
             "carga": null
           },
           "imagen": "Russian_Twist"
+        },
+        {
+          "nombre": "Plancha lateral",
+          "tipo": "finalizador",
+          "descanso": "45-60 s",
+          "grupo": "Core",
+          "nota": "Cadera arriba, cuerpo alineado",
+          "semana_1": {
+            "series": "2x20\" c/l",
+            "carga": null
+          },
+          "semana_2": {
+            "series": "2x25\" c/l",
+            "carga": null
+          },
+          "semana_3": {
+            "series": "2x30\" c/l",
+            "carga": null
+          },
+          "semana_4": {
+            "series": "2x20\" c/l",
+            "carga": null
+          }
         }
       ]
     },
@@ -570,6 +616,52 @@
             "carga": 40
           },
           "imagen": "Thigh_Adductor"
+        },
+        {
+          "nombre": "Saltos en largo",
+          "tipo": "accesorio",
+          "descanso": "60-90 s",
+          "grupo": "Potencia",
+          "nota": "Hacelos al principio, después de entrar en calor. Estabilizá la caída antes del siguiente",
+          "semana_1": {
+            "series": "3x4",
+            "carga": null
+          },
+          "semana_2": {
+            "series": "3x5",
+            "carga": null
+          },
+          "semana_3": {
+            "series": "3x5",
+            "carga": null
+          },
+          "semana_4": {
+            "series": "2x4",
+            "carga": null
+          }
+        },
+        {
+          "nombre": "Nórdicos de isquios",
+          "tipo": "accesorio",
+          "descanso": "60-90 s",
+          "grupo": "Isquios",
+          "nota": "Trabá los tobillos en un apoyo firme. Bajá lento y ayudate con las manos para volver",
+          "semana_1": {
+            "series": "2x3",
+            "carga": null
+          },
+          "semana_2": {
+            "series": "2x4",
+            "carga": null
+          },
+          "semana_3": {
+            "series": "3x4",
+            "carga": null
+          },
+          "semana_4": {
+            "series": "2x3",
+            "carga": null
+          }
         }
       ],
       "finalizador": [
