@@ -84,7 +84,7 @@ export default function App() {
           )}
         </div>
         {e.nota && <p className="note">{e.nota}</p>}
-        {e.imagen && <ExerciseMedia name={e.nombre} folder={e.imagen} approx={e.imagen_aprox} />}
+        {e.anim && <ExerciseMedia name={e.nombre} anim={e.anim} approx={e.anim_aprox} variants={e.variantes} />}
       </li>
     );
   };
@@ -146,7 +146,7 @@ export default function App() {
           <span>
             {completed}/{all.length} completados
           </span>
-          <span className="credit">Imágenes: free-exercise-db (dominio público)</span>
+          <span className="credit">Animaciones: TalktoFit 3D Exercises y gym3d (licencia MIT)</span>
           {completed > 0 && (
             <button className="link-btn" onClick={resetSession}>
               Reiniciar esta sesión

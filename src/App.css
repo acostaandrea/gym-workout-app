@@ -533,3 +533,10 @@
     animation: none;
   }
 }
+
+.media-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.variants { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.variants button { padding: 8px 12px; border: 1px solid currentColor; border-radius: 999px; background: none; color: inherit; font: inherit; font-size: 0.85rem; }
+.variants button.active { background: #ff5a4e; border-color: #ff5a4e; color: #fff; }
+.variants p { width: 100%; margin: 0; font-size: 0.75rem; opacity: 0.7; }
+.stage { display: block; width: 100%; aspect-ratio: 4 / 3; touch-action: none; }

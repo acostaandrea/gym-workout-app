@@ -30,7 +30,21 @@
             "carga": null,
             "pct": 70
           },
-          "imagen": "Leverage_Chest_Press"
+          "anim": "machine-chest-press",
+          "variantes": [
+            {
+              "nombre": "Press plano c/ mancuernas",
+              "anim": "dumbbell-bench-press"
+            },
+            {
+              "nombre": "Press de pecho en polea",
+              "anim": "cable-chest-press"
+            },
+            {
+              "nombre": "Flexiones de brazos",
+              "anim": "push-up"
+            }
+          ]
         },
         {
           "nombre": "Prensa de piernas 45°",
@@ -54,7 +68,21 @@
             "series": "2x10",
             "carga": "a definir"
           },
-          "imagen": "Leg_Press"
+          "anim": "machine-leg-press",
+          "variantes": [
+            {
+              "nombre": "Sentadilla hack",
+              "anim": "machine-hack-squat"
+            },
+            {
+              "nombre": "Sentadilla goblet",
+              "anim": "dumbbell-goblet-squat"
+            },
+            {
+              "nombre": "Sentadilla búlgara c/ manc.",
+              "anim": "dumbbell-bulgarian-split-squat"
+            }
+          ]
         },
         {
           "nombre": "Jalón al pecho",
@@ -78,7 +106,21 @@
             "series": "2x10",
             "carga": "a definir"
           },
-          "imagen": "Wide-Grip_Lat_Pulldown"
+          "anim": "lat-pulldown",
+          "variantes": [
+            {
+              "nombre": "Dominadas asistidas en máquina",
+              "anim": "machine-assisted-pull-up"
+            },
+            {
+              "nombre": "Jalón unilateral en polea",
+              "anim": "single-arm-lat-pulldown"
+            },
+            {
+              "nombre": "Jalón c/ banda",
+              "anim": "band-kneeling-pulldown"
+            }
+          ]
         },
         {
           "nombre": "Remo unil. c/ manc. (serrucho)",
@@ -102,7 +144,17 @@
             "series": "3x12 c/l",
             "carga": 8
           },
-          "imagen": "One-Arm_Dumbbell_Row"
+          "anim": "dumbbell-single-arm-row",
+          "variantes": [
+            {
+              "nombre": "Remo sentado en polea",
+              "anim": "machine-seated-cable-row"
+            },
+            {
+              "nombre": "Remo c/ pecho apoyado",
+              "anim": "chest-supported-dumbbell-row"
+            }
+          ]
         },
         {
           "nombre": "Press de hombros c/ manc.",
@@ -126,7 +178,21 @@
             "series": "2x10",
             "carga": "a definir"
           },
-          "imagen": "Dumbbell_Shoulder_Press"
+          "anim": "dumbbell-seated-overhead-press",
+          "variantes": [
+            {
+              "nombre": "Press de hombros en máquina",
+              "anim": "selectorized-overhead-press-machine"
+            },
+            {
+              "nombre": "Press Arnold",
+              "anim": "arnold-press"
+            },
+            {
+              "nombre": "Press de hombros en Smith",
+              "anim": "smith-machine-seated-overhead-press"
+            }
+          ]
         },
         {
           "nombre": "Camilla de isquios",
@@ -149,7 +215,17 @@
             "series": "3x12",
             "carga": 40
           },
-          "imagen": "Lying_Leg_Curls"
+          "anim": "lying-leg-curl",
+          "variantes": [
+            {
+              "nombre": "Curl femoral sentado",
+              "anim": "seated-leg-curl"
+            },
+            {
+              "nombre": "Curl femoral c/ pelota",
+              "anim": "stability-ball-leg-curl"
+            }
+          ]
         },
         {
           "nombre": "Vuelo lateral c/ manc.",
@@ -172,7 +248,21 @@
             "series": "3x10",
             "carga": 6
           },
-          "imagen": "Side_Lateral_Raise"
+          "anim": "dumbbell-lateral-raise",
+          "variantes": [
+            {
+              "nombre": "Vuelo lateral en polea",
+              "anim": "cable-low-single-arm-lateral-raise"
+            },
+            {
+              "nombre": "Vuelo lateral en máquina",
+              "anim": "machine-lateral-raise"
+            },
+            {
+              "nombre": "Vuelo lateral c/ banda",
+              "anim": "band-lateral-raise"
+            }
+          ]
         },
         {
           "nombre": "Triceps c/ soga en polea alta",
@@ -195,7 +285,17 @@
             "series": "3x12",
             "carga": 15
           },
-          "imagen": "Triceps_Pushdown_-_Rope_Attachment"
+          "anim": "cable-rope-pushdown",
+          "variantes": [
+            {
+              "nombre": "Tríceps en polea c/ barra",
+              "anim": "cable-bar-pushdown"
+            },
+            {
+              "nombre": "Fondos en banco",
+              "anim": "bench-dips"
+            }
+          ]
         },
         {
           "nombre": "Patada de glúteo en máquina",
@@ -218,8 +318,17 @@
             "series": "3x15 c/l",
             "carga": 15
           },
-          "imagen": "Glute_Kickback",
-          "imagen_aprox": true
+          "anim": "glute-kickback-machine",
+          "variantes": [
+            {
+              "nombre": "Patada en polea",
+              "anim": "cable-kickback"
+            },
+            {
+              "nombre": "Puente de glúteo a una pierna",
+              "anim": "single-leg-glute-bridge"
+            }
+          ]
         },
         {
           "nombre": "Abducción en máquina",
@@ -242,7 +351,21 @@
             "series": "3x15",
             "carga": 40
           },
-          "imagen": "Thigh_Abductor"
+          "anim": "machine-hip-abduction",
+          "variantes": [
+            {
+              "nombre": "Abducción en polea",
+              "anim": "cable-hip-abduction"
+            },
+            {
+              "nombre": "Abducción c/ banda",
+              "anim": "band-hip-abduction"
+            },
+            {
+              "nombre": "Almeja c/ banda",
+              "anim": "banded-clamshell"
+            }
+          ]
         },
         {
           "nombre": "Gemelos en sillon o plataforma",
@@ -265,7 +388,17 @@
             "series": "3x20",
             "carga": 40
           },
-          "imagen": "Seated_Calf_Raise"
+          "anim": "machine-seated-calf-raise",
+          "variantes": [
+            {
+              "nombre": "Gemelos de pie en máquina",
+              "anim": "standing-calf-raise-machine"
+            },
+            {
+              "nombre": "Gemelo a una pierna c/ manc.",
+              "anim": "dumbbell-single-leg-calf-raise"
+            }
+          ]
         },
         {
           "nombre": "Saltos verticales",
@@ -288,7 +421,8 @@
           "semana_4": {
             "series": "2x5",
             "carga": null
-          }
+          },
+          "anim": "vertical-jump"
         }
       ],
       "finalizador": [
@@ -313,8 +447,8 @@
             "series": "3x15\"",
             "carga": null
           },
-          "imagen": "Chair_Squat",
-          "imagen_aprox": true
+          "anim": "wall-sit",
+          "anim_aprox": true
         },
         {
           "nombre": "V-ups alternado",
@@ -337,7 +471,14 @@
             "series": "3x20",
             "carga": null
           },
-          "imagen": "Jackknife_Sit-Up"
+          "anim": "v-up",
+          "anim_aprox": true,
+          "variantes": [
+            {
+              "nombre": "Crunch inverso",
+              "anim": "reverse-crunch"
+            }
+          ]
         },
         {
           "nombre": "Twist c/ disco",
@@ -360,7 +501,8 @@
             "series": "3x20",
             "carga": null
           },
-          "imagen": "Russian_Twist"
+          "anim": "dumbbell-russian-twist",
+          "anim_aprox": true
         },
         {
           "nombre": "Plancha lateral",
@@ -383,7 +525,8 @@
           "semana_4": {
             "series": "2x20\" c/l",
             "carga": null
-          }
+          },
+          "anim": "elbow-side-plank"
         }
       ]
     },
@@ -417,7 +560,21 @@
             "carga": null,
             "pct": 70
           },
-          "imagen": "Barbell_Full_Squat"
+          "anim": "barbell-squat",
+          "variantes": [
+            {
+              "nombre": "Sentadilla en Smith",
+              "anim": "smith-machine-squat"
+            },
+            {
+              "nombre": "Sentadilla hack",
+              "anim": "machine-hack-squat"
+            },
+            {
+              "nombre": "Sentadilla goblet",
+              "anim": "dumbbell-goblet-squat"
+            }
+          ]
         },
         {
           "nombre": "Peso muerto c/ manc.",
@@ -446,7 +603,17 @@
             "carga": null,
             "pct": 70
           },
-          "imagen": "Stiff-Legged_Dumbbell_Deadlift"
+          "anim": "dumbbell-stiff-leg-deadlift",
+          "variantes": [
+            {
+              "nombre": "Peso muerto rumano c/ barra",
+              "anim": "barbell-romanian-deadlift"
+            },
+            {
+              "nombre": "Peso muerto rumano c/ pesa rusa",
+              "anim": "kettlebell-romanian-deadlift"
+            }
+          ]
         },
         {
           "nombre": "Hip Thrust",
@@ -475,7 +642,21 @@
             "carga": null,
             "pct": 70
           },
-          "imagen": "Barbell_Hip_Thrust"
+          "anim": "barbell-hip-thrust",
+          "variantes": [
+            {
+              "nombre": "Hip thrust en máquina",
+              "anim": "machine-hip-thrust"
+            },
+            {
+              "nombre": "Puente de glúteo c/ barra",
+              "anim": "barbell-glute-bridge"
+            },
+            {
+              "nombre": "Hip thrust a una pierna",
+              "anim": "single-leg-hip-thrust"
+            }
+          ]
         },
         {
           "nombre": "Remo en maq. Toma abierta",
@@ -499,8 +680,18 @@
             "series": "3x12",
             "carga": 20
           },
-          "imagen": "Leverage_High_Row",
-          "imagen_aprox": true
+          "anim": "hammer-strength-high-row",
+          "anim_aprox": true,
+          "variantes": [
+            {
+              "nombre": "Remo en polea toma ancha",
+              "anim": "wide-grip-seated-cable-row"
+            },
+            {
+              "nombre": "Remo c/ pecho apoyado",
+              "anim": "chest-supported-dumbbell-row"
+            }
+          ]
         },
         {
           "nombre": "Mariposa",
@@ -523,7 +714,17 @@
             "series": "3x12",
             "carga": 20
           },
-          "imagen": "Butterfly"
+          "anim": "machine-pec-fly",
+          "variantes": [
+            {
+              "nombre": "Aperturas en polea",
+              "anim": "cable-pec-fly"
+            },
+            {
+              "nombre": "Aperturas c/ manc.",
+              "anim": "dumbbell-chest-fly"
+            }
+          ]
         },
         {
           "nombre": "Posteriores en mariposa o c/ manc.",
@@ -546,7 +747,17 @@
             "series": "3x12",
             "carga": 20
           },
-          "imagen": "Reverse_Machine_Flyes"
+          "anim": "reverse-pec-deck",
+          "variantes": [
+            {
+              "nombre": "Pájaros c/ manc.",
+              "anim": "dumbbell-rear-delt-fly"
+            },
+            {
+              "nombre": "Face pull c/ soga",
+              "anim": "cable-rope-face-pulls"
+            }
+          ]
         },
         {
           "nombre": "Triceps tras nuca c/ manc.",
@@ -569,7 +780,17 @@
             "series": "3x12",
             "carga": 20
           },
-          "imagen": "Standing_Dumbbell_Triceps_Extension"
+          "anim": "dumbbell-seated-overhead-tricep-extension",
+          "variantes": [
+            {
+              "nombre": "Extensión sobre la cabeza en polea",
+              "anim": "cable-rope-overhead-tricep-extension"
+            },
+            {
+              "nombre": "Patada de tríceps",
+              "anim": "dumbbell-tricep-kickback"
+            }
+          ]
         },
         {
           "nombre": "Biceps alternado c/ manc",
@@ -592,7 +813,22 @@
             "series": "3x12",
             "carga": 5
           },
-          "imagen": "Dumbbell_Alternate_Bicep_Curl"
+          "anim": "dumbbell-curl",
+          "anim_aprox": true,
+          "variantes": [
+            {
+              "nombre": "Curl c/ barra",
+              "anim": "barbell-curl"
+            },
+            {
+              "nombre": "Curl en polea",
+              "anim": "cable-bar-curl"
+            },
+            {
+              "nombre": "Curl martillo",
+              "anim": "dumbbell-hammer-curl"
+            }
+          ]
         },
         {
           "nombre": "Aductores en maq.",
@@ -615,7 +851,17 @@
             "series": "3x12",
             "carga": 40
           },
-          "imagen": "Thigh_Adductor"
+          "anim": "machine-hip-adduction",
+          "variantes": [
+            {
+              "nombre": "Deslizamiento de aductor",
+              "anim": "slider-adductor-slide"
+            },
+            {
+              "nombre": "Plancha Copenhague",
+              "anim": "copenhagen-plank"
+            }
+          ]
         },
         {
           "nombre": "Saltos en largo",
@@ -638,7 +884,8 @@
           "semana_4": {
             "series": "2x4",
             "carga": null
-          }
+          },
+          "anim": "broad-jump"
         },
         {
           "nombre": "Nórdicos de isquios",
@@ -661,7 +908,14 @@
           "semana_4": {
             "series": "2x3",
             "carga": null
-          }
+          },
+          "anim": "nordic-hamstring-curl",
+          "variantes": [
+            {
+              "nombre": "Curl femoral sentado",
+              "anim": "seated-leg-curl"
+            }
+          ]
         }
       ],
       "finalizador": [
@@ -686,7 +940,7 @@
             "series": "3x30\"",
             "carga": null
           },
-          "imagen": "Plank"
+          "anim": "front-plank-on-elbows"
         },
         {
           "nombre": "Escaladores",
@@ -709,7 +963,7 @@
             "series": "3x30",
             "carga": null
           },
-          "imagen": "Mountain_Climbers"
+          "anim": "mountain-climber"
         },
         {
           "nombre": "Salto al cajón/soga",
@@ -732,7 +986,13 @@
             "series": "3x8/100",
             "carga": null
           },
-          "imagen": "Front_Box_Jump"
+          "anim": "box-jump",
+          "variantes": [
+            {
+              "nombre": "Saltar la soga",
+              "anim": "jump-rope"
+            }
+          ]
         }
       ]
     }
